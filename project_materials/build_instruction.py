@@ -142,13 +142,19 @@ _set_run_font(r, size=18, bold=True)
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 p.paragraph_format.space_after = Pt(4)
-r = p.add_run("Учебная микросервисная платформа такси (Drivers, Trips, Pricing)")
+r = p.add_run("Дисциплина «Технологии информационных сетей» · Вариант №3")
+_set_run_font(r, size=13)
+
+p = doc.add_paragraph()
+p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+p.paragraph_format.space_after = Pt(4)
+r = p.add_run("Файзуллин А. Р., группа ИВТ-ИПОАС-104М")
 _set_run_font(r, size=13)
 
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 p.paragraph_format.space_after = Pt(40)
-r = p.add_run("Python 3.10 · Flask · PostgreSQL 15 · Docker Compose · DBeaver")
+r = p.add_run("2026")
 _set_run_font(r, size=12)
 page_break(doc)
 
@@ -189,6 +195,9 @@ while i < len(lines):
         continue
 
     if stripped.startswith("# "):
+        if i == 0:
+            i += 1
+            continue
         h1(doc, stripped[2:].strip())
     elif stripped.startswith("## "):
         h2(doc, stripped[3:].strip())

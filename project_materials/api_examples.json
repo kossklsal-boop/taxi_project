@@ -1,0 +1,542 @@
+[
+  {
+    "title": "Создание водителя",
+    "method": "POST",
+    "url": "http://localhost:5001/api/v1/drivers",
+    "request": {
+      "driver_reference": "DRV-DEMO-b4d19a",
+      "display_name": "Учебный Водитель",
+      "vehicle_reference": "VEH-DEMO-b4d19a",
+      "vehicle_type": "sedan"
+    },
+    "status": 201,
+    "response": {
+      "current_trip_id": null,
+      "display_name": "Учебный Водитель",
+      "driver_reference": "DRV-DEMO-b4d19a",
+      "id": 19,
+      "status": "available",
+      "vehicle_reference": "VEH-DEMO-b4d19a",
+      "vehicle_type": "sedan"
+    },
+    "note": ""
+  },
+  {
+    "title": "Карточка водителя",
+    "method": "GET",
+    "url": "http://localhost:5001/api/v1/drivers/19",
+    "request": null,
+    "status": 200,
+    "response": {
+      "current_trip_id": null,
+      "display_name": "Учебный Водитель",
+      "driver_reference": "DRV-DEMO-b4d19a",
+      "id": 19,
+      "status": "available",
+      "vehicle_reference": "VEH-DEMO-b4d19a",
+      "vehicle_type": "sedan"
+    },
+    "note": ""
+  },
+  {
+    "title": "Поездка A",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips",
+    "request": {
+      "rider_reference": "rider-demo-001",
+      "origin_zone": "ZONE-A",
+      "destination_zone": "ZONE-B",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-A-b4d19a"
+    },
+    "status": 201,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.572288",
+      "destination_zone": "ZONE-B",
+      "driver_id": null,
+      "fare_status": "not_requested",
+      "id": 26,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "requested",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-A-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Поездка B",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips",
+    "request": {
+      "rider_reference": "rider-demo-001",
+      "origin_zone": "ZONE-A",
+      "destination_zone": "ZONE-B",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-B-b4d19a"
+    },
+    "status": 201,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.582890",
+      "destination_zone": "ZONE-B",
+      "driver_id": null,
+      "fare_status": "not_requested",
+      "id": 27,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "requested",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-B-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Назначение водителя на поездку A",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/26/assign",
+    "request": {
+      "driver_id": 19
+    },
+    "status": 200,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.572288",
+      "destination_zone": "ZONE-B",
+      "driver_id": 19,
+      "fare_status": "not_requested",
+      "id": 26,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "driver_assigned",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-A-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Повторное назначение того же водителя на поездку B",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/27/assign",
+    "request": {
+      "driver_id": 19
+    },
+    "status": 409,
+    "response": {
+      "error": {
+        "code": "DRIVER_NOT_AVAILABLE",
+        "message": "Driver is not available or not found"
+      }
+    },
+    "note": "Ожидается 409 DRIVER_NOT_AVAILABLE"
+  },
+  {
+    "title": "Освобождение водителя отменой поездки A",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/26/cancel",
+    "request": null,
+    "status": 200,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.572288",
+      "destination_zone": "ZONE-B",
+      "driver_id": 19,
+      "fare_status": "not_requested",
+      "id": 26,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "cancelled",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-A-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Создание водителя для поездки",
+    "method": "POST",
+    "url": "http://localhost:5001/api/v1/drivers",
+    "request": {
+      "driver_reference": "DRV-TRIP-b4d19a",
+      "display_name": "Водитель Поездки",
+      "vehicle_reference": "VEH-TRIP-b4d19a",
+      "vehicle_type": "comfort"
+    },
+    "status": 201,
+    "response": {
+      "current_trip_id": null,
+      "display_name": "Водитель Поездки",
+      "driver_reference": "DRV-TRIP-b4d19a",
+      "id": 20,
+      "status": "available",
+      "vehicle_reference": "VEH-TRIP-b4d19a",
+      "vehicle_type": "comfort"
+    },
+    "note": ""
+  },
+  {
+    "title": "Поездка C",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips",
+    "request": {
+      "rider_reference": "rider-demo-001",
+      "origin_zone": "ZONE-A",
+      "destination_zone": "ZONE-B",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-C-b4d19a"
+    },
+    "status": 201,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.679825",
+      "destination_zone": "ZONE-B",
+      "driver_id": null,
+      "fare_status": "not_requested",
+      "id": 28,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "requested",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-C-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Назначение водителя на поездку C",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/28/assign",
+    "request": {
+      "driver_id": 20
+    },
+    "status": 200,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.679825",
+      "destination_zone": "ZONE-B",
+      "driver_id": 20,
+      "fare_status": "not_requested",
+      "id": 28,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "driver_assigned",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-C-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Начало поездки C",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/28/start",
+    "request": null,
+    "status": 200,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.679825",
+      "destination_zone": "ZONE-B",
+      "driver_id": 20,
+      "fare_status": "not_requested",
+      "id": 28,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "in_progress",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-C-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Завершение поездки C",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/28/complete",
+    "request": {
+      "actual_distance_m": 12500,
+      "actual_duration_seconds": 1500
+    },
+    "status": 200,
+    "response": {
+      "actual_distance_m": 12500,
+      "actual_duration_seconds": 1500,
+      "created_at": "2026-12-15T16:48:51.679825",
+      "destination_zone": "ZONE-B",
+      "driver_id": 20,
+      "fare_status": "calculated",
+      "id": 28,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "completed",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-C-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Итоговое состояние поездки C",
+    "method": "GET",
+    "url": "http://localhost:5003/api/v1/trips/28",
+    "request": null,
+    "status": 200,
+    "response": {
+      "actual_distance_m": 12500,
+      "actual_duration_seconds": 1500,
+      "created_at": "2026-12-15T16:48:51.679825",
+      "destination_zone": "ZONE-B",
+      "driver_id": 20,
+      "fare_status": "calculated",
+      "id": 28,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "completed",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-C-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Стоимость поездки C",
+    "method": "GET",
+    "url": "http://localhost:5002/api/v1/trips/28/fare",
+    "request": null,
+    "status": 200,
+    "response": {
+      "amount_minor": 55000,
+      "currency": "RUB",
+      "distance_units": 13,
+      "duration_units": 25,
+      "trip_id": 28
+    },
+    "note": ""
+  },
+  {
+    "title": "Повторное завершение поездки C",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/28/complete",
+    "request": {
+      "actual_distance_m": 99999,
+      "actual_duration_seconds": 9999
+    },
+    "status": 409,
+    "response": {
+      "error": {
+        "code": "INVALID_TRANSITION",
+        "message": "Cannot complete: trip status is completed"
+      }
+    },
+    "note": "Ожидается 409 INVALID_TRANSITION"
+  },
+  {
+    "title": "Поездка D",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips",
+    "request": {
+      "rider_reference": "rider-demo-001",
+      "origin_zone": "ZONE-A",
+      "destination_zone": "ZONE-B",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-D-b4d19a"
+    },
+    "status": 201,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.823355",
+      "destination_zone": "ZONE-B",
+      "driver_id": null,
+      "fare_status": "not_requested",
+      "id": 29,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "requested",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-D-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Назначение водителя на поездку D",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/29/assign",
+    "request": {
+      "driver_id": 20
+    },
+    "status": 200,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.823355",
+      "destination_zone": "ZONE-B",
+      "driver_id": 20,
+      "fare_status": "not_requested",
+      "id": 29,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "driver_assigned",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-D-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Отмена поездки D",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/29/cancel",
+    "request": null,
+    "status": 200,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.823355",
+      "destination_zone": "ZONE-B",
+      "driver_id": 20,
+      "fare_status": "not_requested",
+      "id": 29,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "cancelled",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-D-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Состояние водителя после отмены",
+    "method": "GET",
+    "url": "http://localhost:5001/api/v1/drivers/20",
+    "request": null,
+    "status": 200,
+    "response": {
+      "current_trip_id": null,
+      "display_name": "Водитель Поездки",
+      "driver_reference": "DRV-TRIP-b4d19a",
+      "id": 20,
+      "status": "available",
+      "vehicle_reference": "VEH-TRIP-b4d19a",
+      "vehicle_type": "comfort"
+    },
+    "note": ""
+  },
+  {
+    "title": "Поездка E",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips",
+    "request": {
+      "rider_reference": "rider-demo-001",
+      "origin_zone": "ZONE-A",
+      "destination_zone": "ZONE-B",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-E-b4d19a"
+    },
+    "status": 201,
+    "response": {
+      "actual_distance_m": null,
+      "actual_duration_seconds": null,
+      "created_at": "2026-12-15T16:48:51.895901",
+      "destination_zone": "ZONE-B",
+      "driver_id": null,
+      "fare_status": "not_requested",
+      "id": 30,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-demo-001",
+      "status": "requested",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-DEMO-E-b4d19a"
+    },
+    "note": ""
+  },
+  {
+    "title": "Начало поездки без водителя",
+    "method": "POST",
+    "url": "http://localhost:5003/api/v1/trips/30/start",
+    "request": null,
+    "status": 409,
+    "response": {
+      "error": {
+        "code": "INVALID_TRANSITION",
+        "message": "Cannot start: trip status is requested"
+      }
+    },
+    "note": "Ожидается 409 INVALID_TRANSITION"
+  },
+  {
+    "title": "Тариф TEST-STANDARD",
+    "method": "GET",
+    "url": "http://localhost:5002/api/v1/tariffs/TEST-STANDARD",
+    "request": null,
+    "status": 200,
+    "response": {
+      "base_fare_minor": 10000,
+      "code": "TEST-STANDARD",
+      "currency": "RUB",
+      "minimum_fare_minor": 15000,
+      "per_km_minor": 2500,
+      "per_minute_minor": 500
+    },
+    "note": ""
+  },
+  {
+    "title": "Повторное создание тарифа",
+    "method": "POST",
+    "url": "http://localhost:5002/api/v1/tariffs",
+    "request": {
+      "code": "TEST-STANDARD",
+      "base_fare_minor": 10000,
+      "per_km_minor": 2500,
+      "per_minute_minor": 500,
+      "minimum_fare_minor": 15000,
+      "currency": "RUB"
+    },
+    "status": 409,
+    "response": {
+      "error": {
+        "code": "DUPLICATE_TARIFF",
+        "message": "Tariff already exists"
+      }
+    },
+    "note": "Ожидается 409 DUPLICATE_TARIFF"
+  },
+  {
+    "title": "Поездка с fare_status=pending",
+    "method": "GET",
+    "url": "http://localhost:5003/api/v1/trips/20",
+    "request": null,
+    "status": 200,
+    "response": {
+      "actual_distance_m": 8000,
+      "actual_duration_seconds": 900,
+      "created_at": "2026-12-15T15:31:01.915050",
+      "destination_zone": "ZONE-B",
+      "driver_id": 17,
+      "fare_status": "pending",
+      "id": 20,
+      "origin_zone": "ZONE-A",
+      "rider_reference": "rider-test-001",
+      "status": "completed",
+      "tariff_code": "TEST-STANDARD",
+      "trip_reference": "TRIP-TEST-1f8ccd37"
+    },
+    "note": "Пример результата сценария pricing_unavailable"
+  },
+  {
+    "title": "Неполный запрос на создание водителя",
+    "method": "POST",
+    "url": "http://localhost:5001/api/v1/drivers",
+    "request": {
+      "driver_reference": "DRV-BAD-b4d19a"
+    },
+    "status": 400,
+    "response": {
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "[{'type': 'missing', 'loc': ('display_name',), 'msg': 'Field required', 'input': {'driver_reference': 'DRV-BAD-b4d19a'}, 'url': 'https://errors.pydantic.dev/2.5/v/missing'}, {'type': 'missing', 'loc': ('vehicle_reference',), 'msg': 'Field required', 'input': {'driver_reference': 'DRV-BAD-b4d19a'}, 'url': 'https://errors.pydantic.dev/2.5/v/missing'}, {'type': 'missing', 'loc': ('vehicle_type',), 'msg': 'Field required', 'input': {'driver_reference': 'DRV-BAD-b4d19a'}, 'url': 'https://errors.pydantic.dev/2.5/v/missing'}]"
+      }
+    },
+    "note": "Ожидается 400 VALIDATION_ERROR"
+  }
+]

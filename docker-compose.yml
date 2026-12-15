@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: ms_database
+    env_file:
+      - .env
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ms_network
+
+  drivers_service:
+    build: ./drivers_service
+    container_name: ms_drivers_service
+    env_file:
+      - ./drivers_service/.env
+    ports:
+      - "5001:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ms_network
+
+  pricing_service:
+    build: ./pricing_service
+    container_name: ms_pricing_service
+    env_file:
+      - ./pricing_service/.env
+    ports:
+      - "5002:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ms_network
+
+  trips_service:
+    build: ./trips_service
+    container_name: ms_trips_service
+    env_file:
+      - ./trips_service/.env
+    ports:
+      - "5003:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ms_network
+
+  frontend:
+    build: ./frontend
+    container_name: ms_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - drivers_service
+      - pricing_service
+      - trips_service
+    networks:
+      - ms_network
+
+volumes:
+  pgdata:
+
+networks:
+  ms_network:
+    driver: bridge

@@ -11,7 +11,7 @@ from docgen import (bullet, caption, code_block, empty, figure, h1, h2, numbered
 
 TEMPLATE = PROJECT / "Гайфуллин_Р_И_Вариант_3_ИВТ_ИПОАС_ИВТ_104М (3).docx"
 SHOTS = HERE / "screenshots"
-OUT = PROJECT / "Отчёт_Файзуллин_АР_Вариант_3_ИВТ-ИПОАС-104М.docx"
+OUT = PROJECT / "Отчёт_Файзуллин_АР_Вариант_9_ИВТ-ИПОАС-104М.docx"
 
 doc = new_document(TEMPLATE)
 
@@ -784,8 +784,9 @@ para(doc,
      "Полный код проекта, конфигурация Docker Compose, симулятор и тесты размещены в удалённом "
      "репозитории. Ссылка на репозиторий и ветку с отчётными материалами:")
 para(doc,
-     "https://github.com/<пользователь>/taxi_project — ветка main; "
-     "ветка feature/report-and-docs содержит отчёт, сценарий защиты и инструкцию.",
+     "https://github.com/kossklsal-boop/taxi_project — ветка main; "
+     "ветка feature/report-and-docs (https://github.com/kossklsal-boop/taxi_project/tree/feature/report-and-docs) "
+     "содержит отчёт, сценарий защиты и инструкцию.",
      align="left", indent=0)
 
 doc.save(OUT)

@@ -786,7 +786,7 @@ para(doc,
 para(doc,
      "https://github.com/kossklsal-boop/taxi_project — ветка main; "
      "ветка feature/report-and-docs (https://github.com/kossklsal-boop/taxi_project/tree/feature/report-and-docs) "
-     "содержит отчёт, сценарий защиты и инструкцию.",
+     "содержит отчёт и инструкцию.",
      align="left", indent=0)
 
 doc.save(OUT)

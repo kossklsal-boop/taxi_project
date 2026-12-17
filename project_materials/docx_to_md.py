@@ -1,4 +1,4 @@
-"""Экспорт документа, собранного docgen, в Markdown (для сценария защиты)."""
+"""Экспорт документа, собранного docgen, в Markdown."""
 import sys
 from pathlib import Path
 

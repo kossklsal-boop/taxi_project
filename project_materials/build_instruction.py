@@ -142,7 +142,7 @@ _set_run_font(r, size=18, bold=True)
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 p.paragraph_format.space_after = Pt(4)
-r = p.add_run("Дисциплина «Технологии информационных сетей» · Вариант №3")
+r = p.add_run("Дисциплина «Технологии информационных сетей» · Вариант №9")
 _set_run_font(r, size=13)
 
 p = doc.add_paragraph()
